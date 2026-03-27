@@ -1,6 +1,5 @@
 import express from "express";
 import cors from "cors";
-import fs from "fs";
 import aiService from "./services/ai.services.js";
 
 const app = express();
@@ -15,11 +14,10 @@ app.post("/generate-pokemon", async (req, res) => {
             return res.status(400).json({ error: "Missing doodle in request body" });
         }
 
-        const result = await aiService.generatePokemonFromDoodle({ doodleB64: doodle });
+        const result = await aiService.generateAImon({ doodleB64: doodle });
 
         return res.status(200).json({
-            image: result.base64Image,
-            prompt: result.promptUsed,
+            image: result
         });
 
     } catch (error) {
