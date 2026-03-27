@@ -79,7 +79,7 @@ export default function CanvasPage() {
 
     const data = await res.json();
     console.log(data);
-    setGeneratedImage(data.image_url);
+    setGeneratedImage(data.image);
   }
     
   return (
