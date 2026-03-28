@@ -1,9 +1,6 @@
 import fs from "fs";
 import { GoogleGenAI } from "@google/genai";
 
-// Colab ngrok API endpoint - add the ngrok URL here
-const COLAB_API_URL = "https://debi-unamplifiable-alphonso.ngrok-free.dev";
-
 const IMAGE_MODEL = 'gemini-2.5-flash-image'
 
 /**
@@ -13,7 +10,7 @@ const IMAGE_MODEL = 'gemini-2.5-flash-image'
  * @returns {Promise<{base64Image: string, promptUsed: string}>}
  */
 async function generatePokemonFromDoodle({ doodleB64 }) {
-  if (!COLAB_API_URL) {
+  if (!process.env.COLAB_API_URL) {
     throw new Error("COLAB_API_URL is not configured. Please set the ngrok URL.");
   }
 
@@ -23,7 +20,7 @@ async function generatePokemonFromDoodle({ doodleB64 }) {
 
     fs.writeFileSync("output.png", cleanB64, "base64");
 
-    const response = await fetch(`${COLAB_API_URL}/doodle-to-pokemon`, {
+    const response = await fetch(`${process.env.COLAB_API_URL}/doodle-to-pokemon`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

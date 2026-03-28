@@ -1,16 +1,18 @@
 import { useEffect , useRef , useState } from "react";
+import { Link } from 'react-router-dom';
 
 export default function CanvasPage() {
 
-  const cavnvasRef = useRef(null);
+  const canvasRef = useRef(null);
 
   const [color, setColor] = useState('#000000');
   const [brushSize, setBrushSize] = useState(3);
   const [isErasing, setIsErasing] = useState(false);
   const [generatedImage, setGeneratedImage] = useState(null);
+  const palette = ['#000000', '#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#8b5cf6', '#ec4899', '#737373', '#ffffff'];
 
   useEffect(() => {
-    const canvas = cavnvasRef.current;
+    const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
@@ -59,14 +61,14 @@ export default function CanvasPage() {
   }, [brushSize, color, isErasing]);
 
   const clearCanvas = () => {
-    const canvas = cavnvasRef.current;
+    const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
   const sendToBackend = async () => {
-    const canvas = cavnvasRef.current;
+    const canvas = canvasRef.current;
     const doodle = canvas.toDataURL("image/png");
 
     const res = await fetch("http://localhost:3000/generate-pokemon", {
@@ -83,31 +85,88 @@ export default function CanvasPage() {
   }
     
   return (
-    <div>
-      <h1>Draw your own pokemon</h1>
+    <div className='page-shell'>
+      <header className='top-nav'>
+        <div className='brand'>Doodle Almon</div>
 
-      <input type="color" id="colorPicker" onChange={(e) => setColor(e.target.value)} />
-      <input type="range" id="brushSize" min='1' max='20' onChange={(e) => setBrushSize(Number(e.target.value))} />
+        <div className='top-actions'>
 
-      <button id="eraser" onClick={() => setIsErasing(true)} >Eraser</button>
-      <button id="pen" onClick={() => setIsErasing(false)} >Pen</button>
-      <button id="clear" onClick={clearCanvas} >Clear</button>
-
-      <canvas
-        ref={cavnvasRef}
-        width={500}
-        height={500}
-        style={{border: "1px solid black"}}
-      ></canvas>
-
-      <button onClick={sendToBackend} >Generate Pokemon</button>
-
-      {generatedImage && (
-        <div>
-          <h2>Your Pokémon:</h2>
-          <img src={generatedImage} alt="Generated Pokémon" />
+          <span className='nav-link active'>Generator</span>
+          <Link to='/' className='nav-link'>
+            Gallery
+          </Link>
         </div>
-      )}
+      </header>
+
+      <main className='generator-wrap'>
+        <section className='panel left-panel'>
+          <h1>Doodle Area</h1>
+          <p className='helper-label'>Choose a color:</p>
+
+          <div className='color-row'>
+            {palette.map((swatch) => (
+              <button
+                key={swatch}
+                className={`color-swatch ${swatch === color && !isErasing ? 'selected' : ''}`}
+                style={{ backgroundColor: swatch }}
+                onClick={() => {
+                  setIsErasing(false);
+                  setColor(swatch);
+                }}
+                aria-label={`choose ${swatch}`}
+              />
+            ))}
+          </div>
+
+          <div className='tool-row'>
+            <button
+              className={`tool-btn ${!isErasing ? 'selected' : ''}`}
+              onClick={() => setIsErasing(false)}
+            >
+              Pen
+            </button>
+            <button
+              className={`tool-btn ${isErasing ? 'selected' : ''}`}
+              onClick={() => setIsErasing(true)}
+            >
+              Eraser
+            </button>
+            <label className='brush-control'>
+              Brush
+              <input
+                type='range'
+                min='1'
+                max='20'
+                value={brushSize}
+                onChange={(e) => setBrushSize(Number(e.target.value))}
+              />
+            </label>
+          </div>
+
+          <canvas
+            ref={canvasRef}
+            width={560}
+            height={560}
+            className='doodle-canvas'
+          ></canvas>
+
+          <div className='action-row'>
+            <button id='clear' className='secondary-action' onClick={clearCanvas}>Clear Canvas</button>
+            <button className='primary-action' onClick={sendToBackend}>Generate</button>
+          </div>
+        </section>
+
+        <section className='panel right-panel'>
+          <h2>Almon Result</h2>
+          <div className='result-box'>
+            {generatedImage ? (
+              <img src={generatedImage} alt='Generated Almon' className='result-image' />
+            ) : (
+              <p>Your generated Almon will appear here.</p>
+            )}
+          </div>
+        </section>
+      </main>
     </div>
   )
 }
