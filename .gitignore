@@ -1,6 +1,48 @@
-to-do.txt
-node_modules
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+**/dist/
+**/build/
+
+# Environment files
 .env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Project temp / generated artifacts
+to-do.txt
 output.png
-stability-AImon-image.png
 aimon-image.png
+gemini-aimon-image.png
+stability-AImon-image.png
+**/output.png
+**/aimon-image.png
+**/gemini-aimon-image.png
+**/stability-AImon-image.png
